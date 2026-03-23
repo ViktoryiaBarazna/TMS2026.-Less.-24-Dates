@@ -14,7 +14,7 @@ class CityCell: UITableViewCell {
     }
     
     // MARK: - Properties
-    private var timezoneOffset: Int = 0
+    private var timezone: TimeZone?
     
     // MARK: - Subviews
     private let cityInfoLabel = UILabel()
@@ -35,7 +35,7 @@ class CityCell: UITableViewCell {
         super.prepareForReuse()
         cityInfoLabel.text = nil
         timeLabel.text = nil
-        timezoneOffset = 0
+        timezone = nil
     }
     
     // MARK: - Layout
@@ -65,15 +65,17 @@ class CityCell: UITableViewCell {
     }
     
    func configure(with model: CityCellModel) {
-       timezoneOffset = model.timezoneOffset
-       cityInfoLabel.text = model.cityName   
+       cityInfoLabel.text = model.cityName
+       timezone = TimeZone(identifier: model.timezoneIdentifier)
        updateTime()
     }
     
     func updateTime() {
+        guard let timezone = timezone else { return }
+        
         let formatter = DateFormatter()
         formatter.dateFormat = "HH:mm:ss"
-        formatter.timeZone = TimeZone(secondsFromGMT: timezoneOffset * 3600)
+        formatter.timeZone = timezone
 
         let now = Date()
         

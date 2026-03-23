@@ -11,17 +11,17 @@ class CityTimesViewController: UIViewController {
     
     // MARK: - Properties
     let cities: [CityCellModel] = [
-        CityCellModel(cityName: "Лондон", timezoneOffset: 0),
-        CityCellModel(cityName: "Нью-Йорк", timezoneOffset: -5),
-        CityCellModel(cityName: "Токио", timezoneOffset: 9),
-        CityCellModel(cityName: "Москва", timezoneOffset: 3),
-        CityCellModel(cityName: "Дубай", timezoneOffset: 4),
-        CityCellModel(cityName: "Пекин", timezoneOffset: 8),
-        CityCellModel(cityName: "Сидней", timezoneOffset: 11),
-        CityCellModel(cityName: "Лос-Анджелес", timezoneOffset: -8),
-        CityCellModel(cityName: "Берлин", timezoneOffset: 1),
-        CityCellModel(cityName: "Сан-Паулу", timezoneOffset: -3),
-        CityCellModel(cityName: "Минск", timezoneOffset: 3)
+        CityCellModel(cityName: "Лондон", timezoneIdentifier: "Europe/London"),
+        CityCellModel(cityName: "Нью-Йорк", timezoneIdentifier: "America/New_York"),
+        CityCellModel(cityName: "Токио", timezoneIdentifier: "Asia/Tokyo"),
+        CityCellModel(cityName: "Москва", timezoneIdentifier: "Europe/Moscow"),
+        CityCellModel(cityName: "Дубай", timezoneIdentifier: "Asia/Dubai"),
+        CityCellModel(cityName: "Пекин", timezoneIdentifier: "Asia/Shanghai"),
+        CityCellModel(cityName: "Сидней", timezoneIdentifier: "Australia/Sydney"),
+        CityCellModel(cityName: "Лос-Анджелес", timezoneIdentifier: "America/Los_Angeles"),
+        CityCellModel(cityName: "Берлин", timezoneIdentifier: "Europe/Berlin"),
+        CityCellModel(cityName: "Сан-Паулу", timezoneIdentifier: "America/Sao_Paulo"),
+        CityCellModel(cityName: "Минск", timezoneIdentifier: "Europe/Minsk")
     ]
     
     private var timer: Timer?
@@ -117,16 +117,22 @@ extension CityTimesViewController: UITableViewDelegate {
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
-                
-                let city = cities[indexPath.row]
-                let alert = UIAlertController(
-                    title: city.cityName,
-                    message: "Часовой пояс: UTC\(city.timezoneOffset >= 0 ? "+" : "")\(city.timezoneOffset)",
-                    preferredStyle: .alert
-                )
         
-                alert.addAction(UIAlertAction(title: "OK", style: .default))
-                present(alert, animated: true)
+        let city = cities[indexPath.row]
+        let timezone = TimeZone(identifier: city.timezoneIdentifier)
+        let offsetHours = (timezone?.secondsFromGMT() ?? 0) / 3600
+        let sign = offsetHours >= 0 ? "+" : ""
+        
+        let message = "Смещение от UTC: \(sign)\(offsetHours) часа(о"
+        
+        let alert = UIAlertController(
+                   title: city.cityName,
+                   message: message,
+                   preferredStyle: .alert
+               )
+               
+        alert.addAction(UIAlertAction(title: "OK", style: .default))
+        present(alert, animated: true)
     }
 }
 

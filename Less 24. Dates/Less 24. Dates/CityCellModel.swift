@@ -10,5 +10,5 @@ import UIKit
 // MARK: - Model
 struct CityCellModel {
     let cityName: String
-    let timezoneOffset: Int // смещение от UTC в часах
+    let timezoneIdentifier: String // системный идентификатор часового пояса
 }
